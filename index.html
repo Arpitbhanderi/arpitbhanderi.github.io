@@ -99,6 +99,10 @@ section.block{padding-block:80px 24px}
 .proof{border-top:1px dashed var(--rule);padding-top:16px;display:grid;gap:6px}
 .proof .lbl{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--good)}
 .proof p{font-size:.92rem;color:var(--ink-2)}
+.plinks{display:flex;flex-wrap:wrap;gap:8px}
+.plinks a{display:inline-flex;align-items:center;gap:6px;font:600 .85rem var(--body);color:var(--accent);text-decoration:none;border:1px solid var(--rule);background:var(--surface);padding:7px 12px;border-radius:8px}
+.plinks a:hover{border-color:var(--accent)}
+.plinks small{font-weight:400;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{font-family:var(--mono);font-size:.72rem;color:var(--ink-2);border:1px solid var(--rule);padding:3px 8px;border-radius:6px;background:var(--bg)}
 
@@ -222,7 +226,7 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:1
       <div>
         <span class="status">Available for freelance · Remote</span>
         <h1>I design apps and <em>ship them with AI.</em></h1>
-        <p class="lede">I'm Arpit Bhanderi, a UI/UX designer who builds production software with <b>Claude Code</b> and <b>Gemini CLI</b>. My work includes <b>shop billing software</b> used daily in a real store, a <b>multi-user trading platform</b> on a cloud server and <b>Android apps</b> with live and AI features. Every release comes with tests and notes.</p>
+        <p class="lede">I'm Arpit Bhanderi, a UI/UX designer who builds production software with <b>Claude Code</b> and <b>Gemini CLI</b>. My work includes <b>ShopSuite</b>, shop management software used daily in a real store, a <b>multi-user trading platform</b> on a cloud server and <b>Android apps</b> with live and AI features. Every release comes with tests and notes.</p>
         <div class="cta">
           <a class="btn primary" href="#work">See the work</a>
           <a class="btn ghost" href="#contact">Start a project</a>
@@ -231,7 +235,7 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:1
       <aside class="changelog" aria-label="Recent releases">
         <h2>Recent releases</h2>
         <ol>
-          <li><span class="v">2.5.0</span><strong>Zankar Vision</strong><p>GST return export, UPI QR on bills, WhatsApp reminders, audit log</p></li>
+          <li><span class="v">2.5.0</span><strong>ShopSuite</strong><p>GST return export, UPI QR on bills, WhatsApp reminders, audit log</p></li>
           <li><span class="v">1.19</span><strong>Bot Trader</strong><p>Second strategy moved to paper-only testing; live trading runs one strategy</p></li>
           <li><span class="v">4.3.1</span><strong>Together</strong><p>AI chat that keeps your place in long conversations, shared calendar</p></li>
           <li><span class="v">MV3</span><strong>Tatkal Desk</strong><p>Support for the new beta booking site; payments can never repeat</p></li>
@@ -260,8 +264,8 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:1
         <div class="copy">
           <div class="rel-meta"><span class="v">v2.5.0</span><span class="live">● In daily use</span><span>Windows · Android · Web</span></div>
           <div>
-            <h3>Zankar Vision <span>Shop management suite</span></h3>
-            <p class="brief">An electronics and appliance shop ran billing, EMI plans and stock in separate tools. I designed and built one system that the owner and staff now use every day.</p>
+            <h3>ShopSuite <span>Shop management suite</span></h3>
+            <p class="brief">A retail shop ran billing, EMI plans and stock in separate tools. I designed and built one system that the owner and staff now use every day, on Windows, Android and the web.</p>
           </div>
           <ul class="list">
             <li><b>GST invoices</b>, estimates, returns, exchanges and barcode billing</li>
@@ -271,8 +275,9 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:1
           </ul>
           <div class="proof"><span class="lbl">Result</span><p>Runs on Firebase's free tier at ₹0/month server cost. Live records migrated from two older apps and checked one by one.</p></div>
           <div class="chips"><span>React</span><span>TypeScript</span><span>Express</span><span>Electron</span><span>Firebase</span><span>Tailwind</span></div>
+          <div class="plinks"><a href="https://github.com/Arpitbhanderi/shopsuite" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
         </div>
-        <div class="shot"><img src="img/zankar-installments.jpg" alt="Zankar Vision installment plan screen showing EMI schedule, paid and remaining amounts and a receipt menu" width="1400" height="761" loading="lazy"></div>
+        <div class="shot"><img src="img/shopsuite-installments.jpg" alt="ShopSuite installment plan screen showing EMI schedule, paid and remaining amounts and a receipt menu" width="1400" height="761" loading="lazy"></div>
       </article>
 
       <article class="release feat flip">
@@ -290,6 +295,7 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:1
           </ul>
           <div class="proof"><span class="lbl">Proof</span><p>328 Python tests with fake brokers plus 25 Android tests on every release. Live feed verified at 131 instruments with zero dropped quotes.</p></div>
           <div class="chips"><span>Python</span><span>Zerodha Kite Connect</span><span>SQLite</span><span>Ubuntu VPS</span><span>systemd</span><span>Android (Java)</span></div>
+          <div class="plinks"><a href="https://github.com/Arpitbhanderi/kite-trading-platform" target="_blank" rel="noopener">View code on GitHub ↗ <small>strategy rules kept private</small></a></div>
         </div>
         <div class="shot"><div class="phones"><img src="img/bot-dashboard.jpg" alt="Bot Trader Android app: paper trading dashboard" width="480" height="1067" loading="lazy"><img src="img/bot-reports.jpg" alt="Bot Trader Android app: risk and performance report" width="480" height="1067" loading="lazy"></div></div>
       </article>
@@ -315,6 +321,7 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:1
             <div class="sections" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <div class="proof"><span class="lbl">Built in</span><p>Consent enforced on the server. Game answers sealed until reveal. The in-app updater checks the SHA-256 and signing certificate before installing.</p></div>
             <div class="chips"><span>Flutter</span><span>FastAPI</span><span>WebSocket</span><span>Firebase</span><span>Gemini</span></div>
+            <div class="plinks"><a href="https://github.com/Arpitbhanderi/together" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
           </div>
         </article>
 
@@ -337,7 +344,7 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:1
         <div class="tool"><h4>WhatsApp Bulk Sender</h4><p>Sends personalised messages and images to an Excel contact list, with retry for failed sends.</p><div class="chips"><span>Selenium</span><span>Tkinter</span></div></div>
         <div class="tool"><h4>Email Campaigns</h4><p>Personalised HTML emails to a spreadsheet of contacts from one reusable template.</p><div class="chips"><span>Python</span><span>SMTP</span></div></div>
         <div class="tool"><h4>Video Converter</h4><p>A simple desktop app that converts a batch of videos to the format you pick.</p><div class="chips"><span>ffmpeg</span><span>Tkinter</span></div></div>
-        <div class="tool"><h4>Chotu Billing</h4><p>My first billing app for the same shop, with printed PDF invoices. It grew into Zankar Vision.</p><div class="chips"><span>Flask</span><span>ReportLab</span></div></div>
+        <div class="tool"><h4>Chotu Billing</h4><p>My first billing app for the same shop, with printed PDF invoices. It grew into ShopSuite.</p><div class="chips"><span>Flask</span><span>ReportLab</span></div></div>
       </div>
     </div>
   </section>
@@ -408,6 +415,7 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:1
     </div>
     <div class="channels">
       <div class="channel"><div><div class="lbl">Email</div><div class="val" id="email">bhanderiarpit@gmail.com</div></div><button class="copy-btn" id="copy-email" type="button">Copy</button></div>
+      <div class="channel"><div><div class="lbl">GitHub</div><a href="https://github.com/Arpitbhanderi" target="_blank" rel="noopener">github.com/Arpitbhanderi</a></div></div>
       <div class="channel"><div><div class="lbl">LinkedIn</div><a href="https://www.linkedin.com/in/arpit-bhanderi/" target="_blank" rel="noopener">linkedin.com/in/arpit-bhanderi</a></div></div>
       <div class="channel"><div><div class="lbl">Behance</div><a href="https://www.behance.net/arpitbhanderi" target="_blank" rel="noopener">behance.net/arpitbhanderi</a></div></div>
     </div>
