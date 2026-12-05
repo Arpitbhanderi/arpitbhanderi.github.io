@@ -1,0 +1,430 @@
+<title>Arpit Bhanderi Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="AI-native full-stack developer and UI/UX designer. Shop software, trading platforms, Android apps and automation, built and shipped with AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: "release notes" portfolio — hero with a live changelog, then each project as a shipped release (version, brief, proof), then services, process, about, contact */
+:root{
+  --bg:#F4F6FA; --surface:#FFFFFF; --ink:#0E1726; --ink-2:#44506A; --muted:#6B7689; --rule:#DCE2EC;
+  --accent:#1F5FE0; --accent-ink:#FFFFFF; --accent-soft:#E3EBFD; --good:#1A8F5A; --bad:#D2453B; --band:#0E1726; --band-ink:#E7ECF5;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --wrap:1160px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A0F1A; --surface:#111827; --ink:#E7ECF5; --ink-2:#B4BED0; --muted:#8590A6; --rule:#243047;
+  --accent:#7AA2FF; --accent-ink:#0A0F1A; --accent-soft:#17244A; --good:#3CC489; --bad:#F06A5F; --band:#060A12; --band-ink:#E7ECF5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A0F1A; --surface:#111827; --ink:#E7ECF5; --ink-2:#B4BED0; --muted:#8590A6; --rule:#243047;
+  --accent:#7AA2FF; --accent-ink:#0A0F1A; --accent-soft:#17244A; --good:#3CC489; --bad:#F06A5F; --band:#060A12; --band-ink:#E7ECF5; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.015em}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.mono{font-family:var(--mono)}
+
+/* top bar */
+.top{border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:1.1rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+.nav{display:flex;gap:20px;flex-wrap:wrap}
+.nav a{color:var(--ink-2);text-decoration:none;font-size:.92rem;font-weight:500}
+.nav a:hover{color:var(--accent)}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;padding-block:64px 48px;align-items:start}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--good);border:1px solid var(--rule);background:var(--surface);padding:6px 12px;border-radius:999px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--good)}
+.hero h1{font-weight:800;font-size:clamp(2.5rem,6.4vw,5.2rem);line-height:.98;margin-top:22px;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lede{margin-top:22px;font-size:1.15rem;color:var(--ink-2);max-width:60ch}
+.hero .lede b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 .95rem var(--body);padding:12px 20px;border-radius:10px;text-decoration:none;cursor:pointer;border:1px solid transparent}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn.ghost:hover{border-color:var(--accent)}
+
+.changelog{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:22px 22px 8px}
+.changelog h2{font-family:var(--mono);font-weight:500;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.changelog ol{list-style:none;margin:0;padding:0}
+.changelog li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:1px solid var(--rule)}
+.changelog li:first-child{border-top:0}
+.changelog .v{font-family:var(--mono);font-size:.75rem;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:6px;align-self:start;white-space:nowrap}
+.changelog strong{font-family:var(--display);font-size:1rem}
+.changelog p{grid-column:2;font-size:.9rem;color:var(--ink-2)}
+
+.stats{border-block:1px solid var(--rule);background:var(--surface)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats div{padding:22px 0 20px;border-left:1px solid var(--rule);padding-left:20px}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.stats span{font-size:.88rem;color:var(--ink-2)}
+
+/* sections */
+section.block{padding-block:80px 24px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.sec-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;margin-top:8px}
+.sec-head p{max-width:46ch;color:var(--ink-2)}
+
+/* project releases */
+.release{background:var(--surface);border:1px solid var(--rule);border-radius:18px;overflow:hidden}
+.release + .release{margin-top:28px}
+.rel-meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.rel-meta .v{color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:6px}
+.rel-meta .live{color:var(--good)}
+.release h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-top:12px}
+.release h3 span{font-weight:500;color:var(--muted);font-size:.6em;letter-spacing:0}
+.release .brief{margin-top:12px;color:var(--ink-2);font-size:1.02rem;max-width:62ch}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.feat .copy{padding:36px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.feat .shot{background:var(--accent-soft);display:flex;align-items:center;justify-content:center;padding:28px;min-width:0}
+.feat .shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--rule);box-shadow:0 18px 40px -20px rgba(14,23,38,.45)}
+.phones{display:flex;gap:16px;justify-content:center}
+.phones img{width:46%!important;max-width:220px}
+.feat.flip .shot{order:-1}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.list li{position:relative;padding-left:20px;color:var(--ink-2);font-size:.96rem}
+.list li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--accent)}
+.list b{color:var(--ink);font-weight:600}
+.proof{border-top:1px dashed var(--rule);padding-top:16px;display:grid;gap:6px}
+.proof .lbl{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--good)}
+.proof p{font-size:.92rem;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-family:var(--mono);font-size:.72rem;color:var(--ink-2);border:1px solid var(--rule);padding:3px 8px;border-radius:6px;background:var(--bg)}
+
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.trio .release{margin-top:0;display:flex;flex-direction:column}
+.trio .copy{padding:28px;display:flex;flex-direction:column;gap:16px;flex:1;min-width:0}
+.trio .release h3{font-size:1.5rem}
+.trio .proof{margin-top:auto}
+.figure{border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:#fff}
+.figure img{display:block;width:100%;height:auto}
+.caption{font-size:.82rem;color:var(--muted)}
+
+/* audit scoreboard */
+.score{display:grid;gap:8px}
+.cells{display:grid;grid-template-columns:repeat(29,minmax(0,1fr));gap:3px}
+.cells i{display:block;height:22px;border-radius:3px;background:var(--bad)}
+.cells i.ok{background:var(--good)}
+.score .legend{display:flex;gap:14px;font-size:.8rem;color:var(--ink-2);flex-wrap:wrap}
+.score .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--bad)}
+.score .legend span.ok::before{background:var(--good)}
+
+/* persona figure */
+.bignum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bignum strong{font-family:var(--display);font-size:2.6rem;font-weight:800;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.bignum span{font-size:.88rem;color:var(--ink-2)}
+.sections{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px}
+.sections i{height:22px;border-radius:3px;background:var(--accent);opacity:.25}
+.sections i:nth-child(n+5){opacity:.4}.sections i:nth-child(n+9){opacity:.6}.sections i:nth-child(n+12){opacity:.85}
+
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.tool{border:1px solid var(--rule);border-radius:14px;padding:20px;background:var(--surface);display:flex;flex-direction:column;gap:8px;min-width:0}
+.tool h4{margin:0;font-family:var(--display);font-size:1.08rem}
+.tool p{font-size:.9rem;color:var(--ink-2)}
+.tool .chips{margin-top:auto}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.svc div{padding:28px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);min-width:0}
+.svc h3{font-size:1.2rem}
+.svc p{margin-top:8px;color:var(--ink-2);font-size:.95rem}
+
+/* process */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--accent);padding-top:16px;min-width:0}
+.steps li::before{content:"Step " counter(s);display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.steps h3{font-size:1.15rem}
+.steps p{margin-top:6px;color:var(--ink-2);font-size:.92rem}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.about .bio p{color:var(--ink-2);font-size:1.05rem}
+.about .bio p + p{margin-top:14px}
+.about .bio b{color:var(--ink)}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--rule)}
+.timeline li:first-child{border-top:0;padding-top:0}
+.timeline .when{font-family:var(--mono);font-size:.78rem;color:var(--muted);padding-top:3px}
+.timeline strong{font-family:var(--display);font-size:1.05rem;display:block}
+.timeline .org{color:var(--accent);font-weight:600;font-size:.9rem}
+.timeline p{font-size:.92rem;color:var(--ink-2);margin-top:2px}
+.stackcloud{margin-top:28px;display:grid;gap:14px}
+.stackcloud h4{margin:0 0 6px;font-size:.85rem;color:var(--ink)}
+
+/* contact band */
+.contact{background:var(--band);color:var(--band-ink);margin-top:80px}
+.contact .wrap{padding-block:72px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800;line-height:1.02;color:#fff}
+.contact h2 em{font-style:normal;color:#8FB0FF}
+.contact p{color:#B4BED0;margin-top:14px;max-width:48ch}
+.channels{display:grid;gap:12px}
+.channel{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #243047;border-radius:12px;padding:14px 16px;background:#0F1626;flex-wrap:wrap}
+.channel .lbl{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#8590A6}
+.channel .val{color:#fff;font-weight:600;word-break:break-all;user-select:all}
+.channel a{color:#8FB0FF;font-weight:600;text-decoration:none}
+.copy-btn{font:600 .85rem var(--body);color:#0A0F1A;background:#8FB0FF;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+footer{background:var(--band);color:#8590A6;font-size:.82rem;border-top:1px solid #1B2436}
+footer .wrap{padding-block:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width: 980px){
+  .hero .wrap,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .feat{grid-template-columns:minmax(0,1fr)}
+  .feat.flip .shot{order:0}
+  .trio{grid-template-columns:minmax(0,1fr)}
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 600px){
+  .hero .wrap{padding-block:40px 32px}
+  .stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats div:nth-child(3){border-left:0;padding-left:0}
+  .stats div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .feat .copy,.trio .copy{padding:24px}
+  .feat .shot{padding:18px}
+  .tools,.svc,.steps{grid-template-columns:minmax(0,1fr)}
+  .timeline li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .cells i,.sections i{height:16px}
+  section.block{padding-block:56px 16px}
+}
+@media (prefers-reduced-motion: no-preference){
+  .btn,.nav a,.channel a{transition:color .15s, border-color .15s, background-color .15s}
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Arpit<span>.</span>Bhanderi</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="status">Available for freelance · Remote</span>
+        <h1>I design apps and <em>ship them with AI.</em></h1>
+        <p class="lede">I'm Arpit Bhanderi, a UI/UX designer who builds production software with <b>Claude Code</b> and <b>Gemini CLI</b>. My work includes <b>shop billing software</b> used daily in a real store, a <b>multi-user trading platform</b> on a cloud server and <b>Android apps</b> with live and AI features. Every release comes with tests and notes.</p>
+        <div class="cta">
+          <a class="btn primary" href="#work">See the work</a>
+          <a class="btn ghost" href="#contact">Start a project</a>
+        </div>
+      </div>
+      <aside class="changelog" aria-label="Recent releases">
+        <h2>Recent releases</h2>
+        <ol>
+          <li><span class="v">2.5.0</span><strong>Zankar Vision</strong><p>GST return export, UPI QR on bills, WhatsApp reminders, audit log</p></li>
+          <li><span class="v">1.19</span><strong>Bot Trader</strong><p>Second strategy moved to paper-only testing; live trading runs one strategy</p></li>
+          <li><span class="v">4.3.1</span><strong>Together</strong><p>AI chat that keeps your place in long conversations, shared calendar</p></li>
+          <li><span class="v">MV3</span><strong>Tatkal Desk</strong><p>Support for the new beta booking site; payments can never repeat</p></li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <div class="stats" role="list">
+    <div class="wrap">
+      <div role="listitem"><strong>9</strong><span>products shipped</span></div>
+      <div role="listitem"><strong>150K+</strong><span>lines of code</span></div>
+      <div role="listitem"><strong>350+</strong><span>automated tests on Bot Trader</span></div>
+      <div role="listitem"><strong>3</strong><span>platforms: Android · Windows · Web</span></div>
+    </div>
+  </div>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Selected work</p><h2>Shipped and in use</h2></div>
+        <p>Real projects with real users, real money or real data. The screenshots come from the apps' own test runs, using sample data.</p>
+      </div>
+
+      <article class="release feat">
+        <div class="copy">
+          <div class="rel-meta"><span class="v">v2.5.0</span><span class="live">● In daily use</span><span>Windows · Android · Web</span></div>
+          <div>
+            <h3>Zankar Vision <span>Shop management suite</span></h3>
+            <p class="brief">An electronics and appliance shop ran billing, EMI plans and stock in separate tools. I designed and built one system that the owner and staff now use every day.</p>
+          </div>
+          <ul class="list">
+            <li><b>GST invoices</b>, estimates, returns, exchanges and barcode billing</li>
+            <li><b>EMI plans</b> with automatic installments, a credit ledger (khata) and repairs desk</li>
+            <li><b>GSTR-1 / GSTR-3B export</b>, profit reports and a UPI QR code on every bill</li>
+            <li>Gujarati or English bills on A4/A5, WhatsApp and SMS reminders, staff roles</li>
+          </ul>
+          <div class="proof"><span class="lbl">Result</span><p>Runs on Firebase's free tier at ₹0/month server cost. Live records migrated from two older apps and checked one by one.</p></div>
+          <div class="chips"><span>React</span><span>TypeScript</span><span>Express</span><span>Electron</span><span>Firebase</span><span>Tailwind</span></div>
+        </div>
+        <div class="shot"><img src="img/zankar-installments.jpg" alt="Zankar Vision installment plan screen showing EMI schedule, paid and remaining amounts and a receipt menu" width="1400" height="761" loading="lazy"></div>
+      </article>
+
+      <article class="release feat flip">
+        <div class="copy">
+          <div class="rel-meta"><span class="v">V16 · app 1.19</span><span class="live">● Live on VPS</span><span>Linux server · Android</span></div>
+          <div>
+            <h3>Bot Trader <span>Multi-user algo trading platform</span></h3>
+            <p class="brief">An automated intraday trading system for the Indian stock market. It started as a single script and grew into a platform where several traders run their own accounts from an Android app.</p>
+          </div>
+          <ul class="list">
+            <li>Each account runs in its <b>own isolated process</b> with its own ledger and logs</li>
+            <li>Automated broker login, pre-market scanning, margin-aware sizing, stops and targets</li>
+            <li><b>Native Android app</b> to control everything, with live trade alerts and an emergency stop</li>
+            <li>Sandboxed <b>paper-trading engine</b> on the live feed, with no access to the broker</li>
+          </ul>
+          <div class="proof"><span class="lbl">Proof</span><p>328 Python tests with fake brokers plus 25 Android tests on every release. Live feed verified at 131 instruments with zero dropped quotes.</p></div>
+          <div class="chips"><span>Python</span><span>Zerodha Kite Connect</span><span>SQLite</span><span>Ubuntu VPS</span><span>systemd</span><span>Android (Java)</span></div>
+        </div>
+        <div class="shot"><div class="phones"><img src="img/bot-dashboard.jpg" alt="Bot Trader Android app: paper trading dashboard" width="480" height="1067" loading="lazy"><img src="img/bot-reports.jpg" alt="Bot Trader Android app: risk and performance report" width="480" height="1067" loading="lazy"></div></div>
+      </article>
+
+      <div class="trio">
+        <article class="release">
+          <div class="copy">
+            <div class="rel-meta"><span class="v">330+ studies</span><span>~63K lines</span></div>
+            <h3>Trading Research Lab</h3>
+            <p class="brief">The lab behind Bot Trader. Every idea is backtested on tick, minute and daily data, then stress-tested with Monte Carlo, walk-forward and slippage checks.</p>
+            <figure class="figure" style="margin:0"><img src="img/research-rejected.jpg" alt="Backtest chart: an intraday strategy profitable in 2023 and 2024 but losing in 2025 and 2026 at every slippage level" width="1200" height="462" loading="lazy"></figure>
+            <p class="caption">Rejected: a machine-found intraday strategy that worked in 2023–24 but lost money in 2025–26 at every slippage level.</p>
+            <div class="chips"><span>Python</span><span>pandas</span><span>matplotlib</span></div>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="copy">
+            <div class="rel-meta"><span class="v">v4.3.1</span><span>Android</span></div>
+            <h3>Together</h3>
+            <p class="brief">A private app for couples: live doodles, a shared heartbeat, a daily prediction game, and AI companions that text in each partner's own style.</p>
+            <div class="bignum"><strong>58,674</strong><span>messages analysed in 14 sections to build the AI personas</span></div>
+            <div class="sections" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="proof"><span class="lbl">Built in</span><p>Consent enforced on the server. Game answers sealed until reveal. The in-app updater checks the SHA-256 and signing certificate before installing.</p></div>
+            <div class="chips"><span>Flutter</span><span>FastAPI</span><span>WebSocket</span><span>Firebase</span><span>Gemini</span></div>
+          </div>
+        </article>
+
+        <article class="release">
+          <div class="copy">
+            <div class="rel-meta"><span class="v">Manifest V3</span><span>Chrome</span></div>
+            <h3>Tatkal Desk</h3>
+            <p class="brief">Before trusting three open-source train-booking bots, I tested them. Then I wrote a new extension that avoids every serious bug I found.</p>
+            <div class="score">
+              <div class="cells" aria-label="29 audit scenarios: 7 passed, 22 failed"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="legend"><span class="ok">7 passed</span><span>22 defects, incl. paying twice</span></div>
+            </div>
+            <div class="proof"><span class="lbl">Fixed in my rebuild</span><p>A payment ledger is saved before the Pay click, so it can never pay twice. Logins are stored with AES-GCM encryption.</p></div>
+            <div class="chips"><span>JavaScript</span><span>Chrome APIs</span><span>Web Crypto</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="tools">
+        <div class="tool"><h4>WhatsApp Bulk Sender</h4><p>Sends personalised messages and images to an Excel contact list, with retry for failed sends.</p><div class="chips"><span>Selenium</span><span>Tkinter</span></div></div>
+        <div class="tool"><h4>Email Campaigns</h4><p>Personalised HTML emails to a spreadsheet of contacts from one reusable template.</p><div class="chips"><span>Python</span><span>SMTP</span></div></div>
+        <div class="tool"><h4>Video Converter</h4><p>A simple desktop app that converts a batch of videos to the format you pick.</p><div class="chips"><span>ffmpeg</span><span>Tkinter</span></div></div>
+        <div class="tool"><h4>Chotu Billing</h4><p>My first billing app for the same shop, with printed PDF invoices. It grew into Zankar Vision.</p><div class="chips"><span>Flask</span><span>ReportLab</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Services</p><h2>What I can build for you</h2></div>
+        <p>One person for design and development, so the app you approve in Figma is the app you get.</p>
+      </div>
+      <div class="svc">
+        <div><h3>Business software</h3><p>Billing, GST, inventory, EMI and credit ledgers, staff roles and reports, for desktop, Android and web.</p></div>
+        <div><h3>Android &amp; Flutter apps</h3><p>MVPs and full apps with real-time features, notifications, widgets, secure login and in-app updates.</p></div>
+        <div><h3>AI features</h3><p>Chatbots, personas and smart suggestions with Gemini or Claude, with privacy and fallbacks built in.</p></div>
+        <div><h3>Automation &amp; bots</h3><p>WhatsApp and email campaigns, browser extensions, scraping and repetitive-task automation.</p></div>
+        <div><h3>Trading tools</h3><p>Zerodha Kite Connect bots, backtesting, paper trading, dashboards and alerts with risk controls.</p></div>
+        <div><h3>UI/UX design</h3><p>Figma wireframes, prototypes and design systems for websites and apps.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow">Process</p><h2>How a project runs</h2></div>
+        <p>AI writes code fast. My job is to make sure it is the right code, and that it works.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Spec &amp; design</h3><p>We agree on the goal, the screens and the edge cases. Figma mockups if needed.</p></li>
+        <li><h3>Build with AI</h3><p>Small, reviewed steps with Claude Code or Gemini CLI. You see progress often.</p></li>
+        <li><h3>Test</h3><p>Automated tests wherever money, data or security is involved.</p></li>
+        <li><h3>Verify</h3><p>Run on real phones, PCs and servers before calling it done.</p></li>
+        <li><h3>Ship &amp; support</h3><p>Release notes, backups and a clear handover you can rely on.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap about">
+      <div class="bio">
+        <p class="eyebrow">About</p>
+        <h2 style="font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;margin:8px 0 20px">Designer first, builder now</h2>
+        <p>I started as a <b>UI/UX designer</b>, designing websites, landing pages and a school-van tracking app in Figma. AI coding agents let me build what I design myself, so I can now take a product from first sketch to a signed APK, an installer or a live server.</p>
+        <p>I'm based in Gujarat, India, and work remotely. I speak <b>English, Hindi and Gujarati</b>, and I write clear updates so you always know where your project stands.</p>
+        <div class="stackcloud">
+          <div><h4>Build</h4><div class="chips"><span>React</span><span>TypeScript</span><span>Flutter</span><span>Android</span><span>Kotlin</span><span>Electron</span><span>Python</span><span>FastAPI</span><span>Flask</span><span>Node</span></div></div>
+          <div><h4>Run</h4><div class="chips"><span>Firebase</span><span>SQLite</span><span>Ubuntu VPS</span><span>systemd</span><span>Docker</span><span>WebSocket</span></div></div>
+          <div><h4>Design &amp; AI</h4><div class="chips"><span>Figma</span><span>Prototyping</span><span>User research</span><span>Claude Code</span><span>Gemini CLI</span><span>Gemini API</span></div></div>
+        </div>
+      </div>
+      <ol class="timeline">
+        <li><span class="when">2023 – now</span><div><strong>Freelance Developer &amp; UI/UX Designer</strong><span class="org">Self-employed · Remote</span><p>Apps, business software and automation, from Figma to deployed release.</p></div></li>
+        <li><span class="when">Feb – Jul 2024</span><div><strong>UI/UX Designer</strong><span class="org">Chaitanya AI · Surat</span><p>Responsive websites and landing pages; prototyping and usability testing.</p></div></li>
+        <li><span class="when">Jun – Dec 2023</span><div><strong>Android Developer / UI/UX Designer</strong><span class="org">FV Innovations · Surat</span><p>Designed and helped build a school-van tracking app with real-time alerts.</p></div></li>
+        <li><span class="when">2022 – 2025</span><div><strong>B.Tech, Computer Science &amp; Engineering</strong><span class="org">Uka Tarsadia University, Bardoli</span><p>CGPA 8.39</p></div></li>
+        <li><span class="when">2019 – 2022</span><div><strong>Diploma, Computer Engineering</strong><span class="org">Government Polytechnic, Waghai</span><p>CGPA 8.66</p></div></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" style="color:#8FB0FF">Contact</p>
+      <h2>Have an idea? <em>Let's ship it.</em></h2>
+      <p>Tell me what you want to build, who it's for and when you need it. I'll reply with questions, a plan and an estimate.</p>
+    </div>
+    <div class="channels">
+      <div class="channel"><div><div class="lbl">Email</div><div class="val" id="email">bhanderiarpit@gmail.com</div></div><button class="copy-btn" id="copy-email" type="button">Copy</button></div>
+      <div class="channel"><div><div class="lbl">LinkedIn</div><a href="https://www.linkedin.com/in/arpit-bhanderi/" target="_blank" rel="noopener">linkedin.com/in/arpit-bhanderi</a></div></div>
+      <div class="channel"><div><div class="lbl">Behance</div><a href="https://www.behance.net/arpitbhanderi" target="_blank" rel="noopener">behance.net/arpitbhanderi</a></div></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Arpit Bhanderi</span><span>Designed and built with Claude Code</span></div></footer>
+
+<script>
+(function(){
+  var btn = document.getElementById('copy-email');
+  var val = document.getElementById('email');
+  btn.addEventListener('click', function(){
+    var text = val.textContent.trim();
+    function selectIt(){ var r = document.createRange(); r.selectNodeContents(val); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected'; }
+    try {
+      navigator.clipboard.writeText(text).then(function(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy'; }, 1800); }, selectIt);
+    } catch(e){ selectIt(); }
+  });
+})();
+</script>
