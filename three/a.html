@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>First light</title><link rel="stylesheet" href="shared.css"><script>document.documentElement.className="js"</script><style>
+:root{--ink:#f6efe6;--sub:#e6dfe6}
+body{font:400 1.125rem/1.55 Figtree,sans-serif;color:var(--ink);background:#0b1430}
+h1,h2,.big{font-family:Archivo,sans-serif;font-stretch:122%;font-weight:820;letter-spacing:-.035em;line-height:.9}
+#sky{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-1;background:#1c2658}
+nav{position:absolute;z-index:9;top:0;left:0;right:0;display:flex;gap:2rem;padding:1.6rem 4vw;font-weight:600;font-size:1rem}nav b{margin-right:auto}nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.hero{height:190vh}.hold{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hero h1{position:absolute;inset:0;font-size:min(13.4vw,27vh)}
+.hero h1 span{position:absolute;white-space:nowrap}
+.l1{left:3.6vw;bottom:calc(16vh + .84em);z-index:1;transform:translate3d(calc(var(--p)*-14vw),0,0)}
+.l2{left:3.4vw;bottom:16vh;z-index:3;transform:translate3d(calc(var(--p)*10vw),0,0)}
+.me{position:absolute;z-index:2;right:6vw;bottom:-7vh;height:min(94vh,74vw);aspect-ratio:1110/1476;transform:translate3d(0,calc(var(--p)*9vh),0) scale(calc(1 + var(--p)*.1));transform-origin:50% 100%}
+.me img{height:100%;width:100%;filter:brightness(.97)}
+.me::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgb(60 66 130/.42),rgb(120 110 150/.1) 45%,rgb(255 190 140/.12));mix-blend-mode:multiply;-webkit-mask:url(img/arpit-900.webp) 0 0/100% 100%;mask:url(img/arpit-900.webp) 0 0/100% 100%}
+.ridge{position:absolute;z-index:4;left:-2%;width:104%;bottom:-12vh;height:33vh;transform:translate3d(0,calc(var(--p)*-9vh),0)}
+.ridge path{fill:#0a0f24}
+.say{position:absolute;z-index:5;left:4vw;top:14vh;max-width:29rem}
+.say p{font-size:clamp(1.15rem,1.55vw,1.5rem);line-height:1.4}
+.acts{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;align-items:center;margin-top:1.3rem}
+.btn{display:inline-block;background:#ffd9a0;color:#141a35;font-weight:700;text-decoration:none;padding:.85rem 1.35rem;border-radius:999px;transition:background .2s,transform .2s}.btn:hover{background:#fff}.btn:active{transform:scale(.97)}
+.kcs{height:420vh}.kcs .hold{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 4vw}
+.kcs h2{font-size:clamp(3rem,7.4vw,7.6rem)}.kcs .txt{position:relative;z-index:2;padding-bottom:4vh}
+.lead{font-size:clamp(1.15rem,1.5vw,1.4rem);line-height:1.45;max-width:30rem;margin-top:1.4rem}
+.steps{display:grid;margin-top:5vh;max-width:29rem}.steps li{grid-area:1/1;opacity:0;transform:translateY(24px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}.steps li.on{opacity:1;transform:none}
+.steps b{display:block;font:760 1.7rem/1.1 Archivo;font-stretch:112%;letter-spacing:-.015em;margin-bottom:.5rem}
+.stage{perspective:1500px;display:grid;place-items:center;height:100%}
+.stage .ph{--pw:min(38vh,30vw);transform:translate3d(0,calc((1 - var(--in))*70vh),0) rotateY(calc(-34deg + var(--p)*60deg)) rotateX(calc(12deg - var(--p)*14deg)) rotateZ(calc(5deg - var(--p)*8deg));--ps:0 70px 90px -30px rgb(4 6 20/.75)}
+.facts{font-size:1rem;margin-top:4vh;max-width:29rem;color:var(--sub)}
+.day{color:#152042;--sub:#33406a}
+.ss{height:300vh}.ss .hold{padding:0 4vw}
+.ss h2{font-size:clamp(3rem,10.6vw,11.4rem);position:absolute;left:3.6vw;top:9vh;transform:translate3d(calc((1 - var(--in))*18vw),0,0)}
+.ss h2,.ss .lead{opacity:clamp(0,calc(var(--in)*4 - 1.9),1)}.ss .lead{position:absolute;right:4vw;top:11vh;margin:0;max-width:22rem;font-size:1.15rem}
+.desk{position:absolute;left:0;right:0;bottom:5vh;display:grid;place-items:center;perspective:1700px}
+.lap{width:min(74vw,104vh);transform-origin:50% 100%;transform:translate3d(0,calc((1 - var(--in))*50vh),0) rotateX(calc((1 - var(--f))*48deg)) scale(calc(.8 + var(--f)*.2));background:#11151f;border-radius:1.4vw;padding:.8vw;box-shadow:0 60px 90px -30px rgb(40 30 60/.55)}
+.lap .in{position:relative;border-radius:.8vw;overflow:hidden;aspect-ratio:1389/868}.lap img{position:absolute;inset:0;width:100%;clip-path:inset(0 0 calc(100% - var(--w,0%)) 0)}
+.desk .ph{position:absolute;right:5vw;bottom:-2vh;--pw:min(13.5vw,27vh);transform:translate3d(0,calc((1 - var(--f))*80vh),0) rotate(calc(9deg - var(--f)*5deg))}
+.end{min-height:100vh;display:grid;align-content:end;padding:22vh 4vw 13vh;position:relative}
+.end h2{font-size:clamp(2.8rem,9.2vw,10rem)}.end p{margin-top:1.6rem;max-width:34rem;font-size:1.25rem}
+.end .btn{background:#152042;color:#fff;margin-top:1.8rem;font-size:1.15rem}.end .btn:hover{background:#000}
+@media(max-width:760px){
+nav{gap:1.1rem;padding:1.1rem 5vw}nav a:nth-of-type(1){display:none}
+.hero h1{font-size:16.8vw}.l1{left:4.5vw;top:10vh;bottom:auto}.l2{left:4.2vw;bottom:33vh}
+.me{right:50%;height:66svh;bottom:9vh;transform:translate3d(50%,calc(var(--p)*7vh),0) scale(calc(1 + var(--p)*.1))}
+.ridge{height:50vh}.say{left:5vw;right:5vw;top:auto;bottom:28px}.say p{font-size:1.08rem}
+.kcs .hold{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:9vh 5vw 0}.kcs .txt{padding:0}.kcs h2{font-size:15.5vw}.kcs .lead{font-size:1.05rem;margin-top:.8rem}.steps{margin-top:2.4vh}.steps b{font-size:1.25rem;margin-bottom:.2rem}.steps li{font-size:1rem;line-height:1.4}.facts{display:none}
+.stage{align-items:start;padding-top:2vh}.stage .ph{--pw:min(66vw,34vh)}
+.ss h2{font-size:14.2vw;top:10vh;left:5vw}.ss .lead{left:5vw;right:5vw;top:19vh;max-width:none;font-size:1.05rem}
+.desk{bottom:15vh}.lap{width:91vw;border-radius:14px;padding:6px}.lap .in{border-radius:9px}.desk .ph{right:6vw;--pw:34vw;bottom:-7vh}
+.end{padding-bottom:38vh}.end h2{font-size:12.4vw}}
+</style></head><body><canvas id="sky" aria-hidden="true"></canvas>
+<nav><b>Arpit Bhanderi</b><a href="#shopsuite">Work</a><a href="#contact">Contact</a></nav>
+<main>
+<section class="hero" data-p><div class="hold">
+<h1 aria-label="Arpit Bhanderi"><span class="l1" aria-hidden="true">Arpit</span><span class="l2" aria-hidden="true">Bhanderi</span></h1>
+<div class="me"><img src="img/arpit-900.webp" width="1110" height="1476" alt="Arpit Bhanderi, smiling, in a black shirt"></div>
+<svg class="ridge" viewBox="0 0 1000 314" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+<div class="say"><p>I design and build the apps businesses run on every day, from the first sketch to the version your staff open each morning.</p><div class="acts"><a class="btn" href="#kahan-chale">See the work</a><a href="#contact">Start a project</a></div></div>
+</div></section>
+<section class="kcs" id="kahan-chale" data-p><div class="hold">
+<div class="txt"><h2>Kahan Chale</h2><p class="lead">A travel app that turns a trip planned in an AI chat into a timed itinerary, with every ticket inside.</p>
+<ul class="steps"><li class="on"><b>Paste the plan</b>From ChatGPT, Gemini or Claude. You check it before it's saved, and it never makes up a time.</li><li><b>Follow the day</b>Itinerary, tickets and packing list open with no signal and no account.</li><li><b>Split and settle</b>Friends join with a code or QR, share costs and settle up over UPI.</li></ul>
+<p class="facts">Version 0.1, running on Android. Not in the stores yet. Screens drawn from the app's design with a sample trip.</p></div>
+<div class="stage"><div class="ph swap" style="" aria-hidden="true"><div class="scr"><div class="kc on"><div class="hd">Check the plan</div><p>Untick anything you don't want. Nothing is saved until you tap Save trip.</p><ul class="ck"><li><div><b>Fly Pune to Goa</b><span>Wed 10 March, 7:30 AM</span></div><u></u></li><li><div><b>Check in, beach hut</b><span>Wed 10 March, 2:00 PM</span></div><u></u></li><li><div><b>Beach walk</b><span>Wed 10 March, evening</span></div><u></u></li><li><div><b>Spice plantation tour</b><span>Thu 11 March, 10:00 AM</span></div><u></u></li><li><div><b>Lunch in Ponda</b><span>Thu 11 March, about 1:30</span></div><u></u></li></ul><div class="bt">Save trip</div></div><div class="kc "><div class="bd"><div><b>Goa with friends</b><i>7 days</i><small>10 to 16 March 2027</small></div></div><div class="bd dy"><div><b>Day 1</b><i>Wed 10 March</i></div></div><ul><li><span>7:30 AM</span><b>Fly Pune to Goa</b></li><li><span>2:00 PM</span><b>Check in, beach hut</b></li><li><span>Evening</span><b>Beach walk</b></li></ul><div class="bd dy"><div><b>Day 2</b><i>Thu 11 March</i></div></div><ul><li><span>10:00 AM</span><b>Spice plantation</b></li><li><span>About 1:30</span><b>Lunch in Ponda</b></li><li><span>Evening</span><b>Chapora Fort</b></li></ul><div class="bd dy"><div><b>Day 3</b><i>Fri 12 March</i></div></div><ul><li><span>9:00 AM</span><b>Scooters to Palolem</b></li><li><span>1:00 PM</span><b>Fish thali lunch</b></li><li><span>Evening</span><b>Kayaks at sunset</b></li></ul></div><div class="kc "><div class="hd">Expenses</div><div class="mn"><span>Spent by four friends</span><b>&#8377;18,400</b></div><ul class="ow"><li><div><b>Beach hut</b><br><span>Paid by Meera</span></div><em class="">&#8377;9,600</em></li><li><div><b>Scooters</b><br><span>Paid by you</span></div><em class="">&#8377;3,200</em></li><li><div><b>Lunch in Ponda</b><br><span>Paid by Kabir</span></div><em class="">&#8377;2,400</em></li><li><div><b>Spice tour</b><br><span>Paid by Tara</span></div><em class="">&#8377;3,200</em></li></ul><div class="bd dy"><div><b>You owe Meera</b><i>&#8377;1,400</i><small>Kabir and Tara pay Meera too</small></div></div><div class="bt">Settle up over UPI</div></div></div></div></div></div></section>
+<section class="ss day" id="shopsuite" data-p><div class="hold"><h2>ShopSuite</h2><p class="lead">Billing, EMI plans, stock and repairs for an electronics shop. In daily use on Windows, Android and the web.</p>
+<div class="desk"><div class="lap"><div class="in"><img style="--w:100%" src="img/shopsuite-today.webp" alt="ShopSuite Today screen with overdue installments, low stock and open repairs"><img data-w="0" src="img/shopsuite-sales.webp" alt=""><img data-w="1" src="img/shopsuite-installments.webp" alt=""></div></div><div class="ph " style="" aria-hidden="true"><div class="scr"><img class="on" src="img/shopsuite-phone-today.webp" alt=""></div></div></div></div></section>
+<section class="end day" id="contact"><h2>What should yours do?</h2><p>Tell me about your business and I'll come back with what I would build first.</p><p><a class="btn" href="mailto:bhanderiarpit@gmail.com">bhanderiarpit@gmail.com</a></p></section>
+</main><script>{
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=document.getElementById('sky'),c=cv.getContext('2d');
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),k3=(k,t)=>{t*=k.length-1;const i=Math.min(k.length-2,Math.floor(t));return mix(k[i],k[i+1],t-i)},hx=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),css=(a,o=1)=>`rgb(${a.map(v=>v|0).join(' ')}/${o})`;
+const K={top:['#070d29','#1c2658','#4a63a8','#6fa5dc','#5f9ad6'].map(hx),mid:['#1b2256','#6a4a7c','#e08a78','#cfe0ee','#f3cfa8'].map(hx),low:['#7c4a62','#e8875f','#ffc07e','#fff0d6','#ffd79c'].map(hx),far:['#343561','#7c5478','#c9857f','#a9c2d8','#c3a4a8'].map(hx),near:['#080d22','#161736','#33305a','#24505a','#3a3f5e'].map(hx)};
+const hs=n=>{const v=Math.sin(n*127.1)*43758.5453;return v-Math.floor(v)},n1=x=>{const i=Math.floor(x),f=x-i,u=f*f*(3-2*f);return hs(i)+(hs(i+1)-hs(i))*u},rg=x=>n1(x)*.56+n1(x*2.1+7)*.27+n1(x*4.7+3)*.11+n1(x*11)*.04+n1(x*31)*.018;
+const N=7;let W,H,D,L=[],stars=[];
+function size(){D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;L=[];const a=W/H;
+for(let i=0;i<N;i++){const f=i/(N-1),w=W+H*.5,p=new Path2D(),A=(.12+.17*f)*H,sc=(1.7-.75*f)*2.4/H;p.moveTo(0,H*1.6);for(let x=0;x<=w;x+=3)p.lineTo(x,-A*rg(x*sc+i*13.7+(i>4?.9:0)));p.lineTo(w,H*1.6);p.closePath();L.push({p,f,b:H*(1-(.44-.42*Math.pow(f,.82))),A})}
+stars=Array.from({length:150},(_,i)=>[hs(i+1)*W,hs(i+400)*H*.62,.5+hs(i+900)*1.1,hs(i+77)*6])}
+size();addEventListener('resize',size);
+function paint(t,s,q){c.setTransform(D,0,0,D,0,0);const T=k3(K.top,s),M=k3(K.mid,s),B=k3(K.low,s),F=k3(K.far,s),R=k3(K.near,s);let g=c.createLinearGradient(0,0,0,H*.72);g.addColorStop(0,css(T));g.addColorStop(.55,css(M));g.addColorStop(1,css(B));c.fillStyle=g;c.fillRect(0,0,W,H);
+const no=Math.max(0,1-s*3.2);if(no)for(const[x,y,r,p]of stars){c.globalAlpha=no*(still?.7:.5+.4*Math.sin(t*1.3+p))*(1-y/H/.7);c.fillStyle='#fff';c.beginPath();c.arc(x,y,r,0,7);c.fill()}c.globalAlpha=1;
+const sx=W*(.5+.16*Math.min(1,W/900)),sy=H*(.66-Math.min(1,s*1.25)*.46),R0=H*.8;g=c.createRadialGradient(sx,sy,0,sx,sy,R0);const gl=.35+.45*Math.min(1,s*2);g.addColorStop(0,`rgb(255 214 160/${gl})`);g.addColorStop(.25,`rgb(255 170 120/${gl*.45})`);g.addColorStop(1,'rgb(255 160 120/0)');c.fillStyle=g;c.fillRect(0,0,W,H);
+if(s>.12){c.globalAlpha=Math.min(1,(s-.12)*8);c.fillStyle='#fff6e2';c.beginPath();c.arc(sx,sy,Math.min(W,H)*.045,0,7);c.fill();c.globalAlpha=1}
+for(let i=0;i<5;i++){const cw=W*(.5+hs(i+3)*.5),x=((hs(i+20)*1.6*W+t*(4+i*1.6))%(W*1.8))-W*.4,yy=H*(.16+.075*i);c.save();c.translate(x,yy);c.scale(1,.045+.02*hs(i));g=c.createRadialGradient(0,0,0,0,0,cw*.5);g.addColorStop(0,css(mix(B,[255,255,255],.4),.34));g.addColorStop(1,css(B,0));c.fillStyle=g;c.fillRect(-cw/2,-cw/2,cw,cw);c.restore()}
+for(const l of L){const m=mix(F,R,Math.pow(l.f,.85)),x=-(H*.42)*Math.min(1,q)*(.12+.88*l.f),y=l.b-q*H*.05*l.f;c.save();c.translate(x,y);g=c.createLinearGradient(0,-l.A*.9,0,l.A*.75);g.addColorStop(0,css(mix(m,B,.10*(1-l.f))));g.addColorStop(1,css(mix(m,mix(B,M,.4),.62*(1-l.f*.8))));c.fillStyle=g;c.fill(l.p);c.restore()}}
+{const p=document.querySelector('.ridge path');let d='M0 314';for(let i=0;i<=250;i++){const x=i/250,y=112-Math.sin(x*5.2+.6)*34-Math.sin(x*13+1)*13-Math.sin(x*37)*4-Math.sin(x*91)*1.6-Math.abs(Math.sin(x*260))*2.4;d+='L'+x*1000+' '+y.toFixed(1)}p.setAttribute('d',d+'L1000 314Z')}
+const secs=[...document.querySelectorAll('[data-p]')],cl=(x)=>Math.max(0,Math.min(1,x)),kc=document.querySelector('.kcs'),ss=document.querySelector('.ss'),st=[...document.querySelectorAll('.steps li')],sw=[...document.querySelectorAll('.swap .scr>*')],lap=[...document.querySelectorAll('[data-w]')];
+let y=scrollY,last=0,slow=0;
+function sun(){const H=innerHeight,a=kc.offsetTop,b=ss.offsetTop,m=document.body.scrollHeight-H;if(y<a)return y/a*.16;if(y<b-H)return .16+(y-a)/(b-H-a)*.15;if(y<b)return .31+cl((y-b+H)/(H*.62))*.51;return .82+cl((y-b)/(m-b))*.18}
+function fr(t){const dt=t-last;last=t;const g=scrollY;y=still||Math.abs(g-y)>innerHeight*2?g:y+(g-y)*Math.min(1,dt/90);const H=innerHeight;
+for(const s of secs){const r=s.offsetTop,l=s.offsetHeight-H,p=cl((y-r)/l);s.style.setProperty('--p',p.toFixed(4));s.style.setProperty('--in',cl((y-r+H*.9)/(H*.9)).toFixed(4));
+if(s===kc){const i=Math.min(2,Math.floor(p*3));st.forEach((e,j)=>e.classList.toggle('on',i===j));sw.forEach((e,j)=>e.classList.toggle('on',i===j))}
+if(s===ss){s.style.setProperty('--f',cl(p*2.6).toFixed(4));lap.forEach((e,j)=>e.style.setProperty('--w',cl((p-.45-j*.27)/.2)*100+'%'))}}
+paint(still?0:t/1000,sun(),cl(y/(document.body.scrollHeight-H)));
+requestAnimationFrame(fr)}
+requestAnimationFrame(fr);
+}</script></body></html>

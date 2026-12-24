@@ -3,4 +3,4 @@
 const q=new URLSearchParams(location.hash.slice(1)),w=+q.get('w')||390,h=+q.get('h')||844,s=+q.get('s')||1,ys=(q.get('y')||'0').split(',');
 for(const u of q.getAll('u'))for(const y of ys){const d=document.createElement('div');d.style.cssText=`width:${w*s}px;height:${h*s}px`;const f=document.createElement('iframe');f.style.cssText=`width:${w}px;height:${h}px;transform:scale(${s})`;f.tabIndex=-1;f.setAttribute('aria-hidden','true');
 f.onload=()=>{const W=f.contentWindow;W.document.documentElement.style.scrollBehavior='auto';const T=isNaN(y)?W.document.querySelector(y).getBoundingClientRect().top+W.scrollY+(+q.get('o')||0):+y;let c=0;const step=()=>{c=Math.min(T,c+h*.6);W.scrollTo(0,c);if(c<T)setTimeout(step,60);else document.title='H'+W.document.documentElement.scrollHeight+' W'+W.document.documentElement.scrollWidth};step()};
-f.src=u;d.append(f);document.body.append(d)}setTimeout(()=>(k.remove(),l.remove()),+q.get("t")||6000)</script>
+if(q.get('n'))f.setAttribute('sandbox','allow-same-origin');f.src=u;d.append(f);document.body.append(d)}setTimeout(()=>(k.remove(),l.remove()),+q.get("t")||6000)</script>

@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Three portfolio designs</title>
+<meta name="claude:search" content="A private preview that compares three moving design directions for a developer portfolio website: First light with hills from night to day, Gallery with large type and a sideways reel, and Orbit with app screens circling a portrait. Switch between them with the buttons at the bottom and scroll each one.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><style>
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2);font-weight:300 900}
+html,body{margin:0;height:100%;overflow:hidden;background:#17181c}body{display:flex;flex-direction:column;height:100vh;height:100dvh;font:600 16px/1.2 Figtree,sans-serif;color:#fff}
+iframe{flex:1;border:0;width:100%;min-height:0;display:block;background:#17181c}
+nav{display:flex;justify-content:center;gap:6px;padding:7px 10px}button{font:inherit;color:#fff;background:none;border:0;min-height:44px;padding:0 18px;border-radius:8px;cursor:pointer;flex:0 1 11rem}button:hover{background:#2c2e35}button[aria-pressed=true]{background:#fff;color:#17181c}button:focus-visible{outline:3px solid #8fb4ff;outline-offset:2px}
+@media(max-width:480px){button{padding:0 6px;flex:1}}
+</style></head><body><iframe title="Design preview" src="a.html"></iframe><nav aria-label="Designs"><button data-u="a.html" data-h="first-light">1. First light</button><button data-u="b.html" data-h="gallery">2. Gallery</button><button data-u="c.html" data-h="orbit">3. Orbit</button></nav>
+<script>{const f=document.querySelector('iframe'),b=[...document.querySelectorAll('button')];let cur='a.html';const go=x=>{b.forEach(e=>e.setAttribute('aria-pressed',e===x));if(cur!==x.dataset.u){cur=x.dataset.u;f.src=cur}};b.forEach(x=>x.addEventListener('click',()=>{location.hash=x.dataset.h}));const r=()=>go(b.find(x=>x.dataset.h===location.hash.slice(1))||b[0]);addEventListener('hashchange',r);r()}</script></body></html>

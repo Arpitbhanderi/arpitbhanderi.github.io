@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gallery</title><link rel="stylesheet" href="shared.css"><script>document.documentElement.className="js"</script><style>
+:root{--ink:#121113}
+body{font:400 1.125rem/1.5 Figtree,sans-serif;color:var(--ink);background:#fff}
+h1,h2,.bo{font-family:Bodoni,serif;font-weight:560;letter-spacing:-.035em;line-height:.86;font-optical-sizing:auto}
+nav{position:absolute;z-index:9;inset:0 0 auto;display:flex;gap:2rem;padding:1.5rem 3vw;font-weight:600;font-size:1rem}nav b{margin-right:auto}nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.hold{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hero{height:260vh}
+.hero h1{position:absolute;left:0;right:0;top:9.5vh;font-size:15.3vw;text-align:center;white-space:nowrap;transform:translate3d(0,calc(var(--e)*-32vh),0)}
+.plate{position:absolute;inset:0;background:#b9cdf0;clip-path:inset(calc((1 - var(--e))*var(--t)) calc((1 - var(--e))*var(--x)) calc((1 - var(--e))*var(--b)) calc((1 - var(--e))*var(--x)));--t:29vh;--x:35.5vw;--b:7vh}
+.plate img{position:absolute;bottom:-6vh;left:50%;height:92vh;width:auto;max-width:none;transform-origin:50% 100%;transform:translate3d(calc(-50% + var(--e)*23vw),calc((1 - var(--e))*4vh),0) scale(calc(.76 + var(--e)*.3))}
+.plate h2{position:absolute;left:4vw;bottom:13vh;font-size:clamp(3.2rem,8.6vw,9.4rem);max-width:7.4em;letter-spacing:-.03em;line-height:.92;opacity:clamp(0,calc(var(--e)*3 - 2),1);transform:translate3d(0,calc((1 - var(--e))*16vh),0)}
+.side{position:absolute;bottom:11vh;width:26vw;max-width:23rem;opacity:calc(1 - var(--e)*3)}.side.l{left:4vw}.side.r{right:4vw;text-align:right}
+.side p{font-size:clamp(1.05rem,1.35vw,1.3rem);line-height:1.42}
+.btn{display:inline-block;font-weight:650;background:var(--ink);color:#fff;text-decoration:none;padding:.95rem 1.5rem;border-radius:2px;transition:background .2s}.btn:hover{background:#3352b8}
+.reel{height:480vh}.reel .hold{background:#F5C518}.track{display:flex;height:100%;width:max-content;transform:translate3d(calc(var(--p)*(-300vw + 100vw)),0,0);will-change:transform}
+.pan{position:relative;width:100vw;height:100%;overflow:clip;overflow-clip-margin:0}
+.k{background:#F5C518;color:#1B1A17}.s{background:#c4124c;color:#fff}.b{background:#0f3d3e;color:#eef6ee}
+.pan h2{position:absolute;left:4vw;top:8vh;font-size:clamp(4rem,13.4vw,15rem);white-space:nowrap;transform:translate3d(calc(var(--d)*16vw),0,0)}
+.pan .t{position:absolute;left:4.4vw;bottom:13vh;width:min(27rem,31vw)}.pan .t p{font-size:clamp(1.05rem,1.4vw,1.35rem);line-height:1.42}.pan .t .f{font-size:1rem;margin-top:1.1rem;opacity:.86}
+.pan .ph{position:absolute;--ps:0 40px 60px -26px rgb(0 0 0/.45)}
+.m1{transform:translate3d(calc(var(--d)*10vw),0,0)}.m2{transform:translate3d(calc(var(--d)*34vw),0,0)}.m3{transform:translate3d(calc(var(--d)*58vw),0,0)}
+.sc{position:absolute;box-shadow:0 40px 70px -24px rgb(50 0 20/.6);border-radius:8px}
+.idx{padding:20vh 4vw 12vh}.idx h2{font-size:clamp(3rem,7vw,7.4rem);margin-bottom:7vh}
+.idx li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25rem);gap:1rem 3vw;align-items:baseline;padding:1.1rem 0;border-top:1px solid #cfcfd4;transition:padding .35s cubic-bezier(.2,.8,.2,1)}.idx li:last-child{border-bottom:1px solid #cfcfd4}
+.idx li b{font:480 clamp(1.9rem,4.4vw,4.4rem)/1 Bodoni;letter-spacing:-.025em}
+.peek{position:fixed;z-index:20;left:0;top:0;width:300px;pointer-events:none;opacity:0;transition:opacity .2s}.peek img{width:100%;border-radius:6px;box-shadow:0 24px 50px -16px rgb(0 0 0/.4)}
+@media(hover:hover) and (min-width:900px){.idx li:hover{padding-left:2vw}}
+.end{background:#b9cdf0;padding:20vh 4vw;min-height:100vh}.end h2{font-size:clamp(3.4rem,12.6vw,14.5rem)}.end p{font-size:1.3rem;margin:5vh 0 0;max-width:32rem}.end .btn{font-size:1.15rem}
+@media(max-width:760px){
+nav{padding:1.1rem 5vw;gap:1.1rem}
+.hero h1{font-size:23.6vw;white-space:normal;top:10vh;line-height:.82}.plate{--t:39vh;--x:15vw;--b:22vh}
+.plate img{height:76vh;bottom:auto;top:32vh;transform:translate3d(-50%,calc(var(--e)*4vh),0) scale(calc(.62 + var(--e)*.42));transform-origin:50% 30%}
+.plate h2{left:5vw;right:4vw;bottom:auto;top:10vh;font-size:15vw}
+.side{width:auto;max-width:none;bottom:32px}.side.l{left:5vw;right:5vw}.side.l p{font-size:1.02rem}.side.r{display:none}
+.pan h2{font-size:18.5vw;top:9vh;left:5vw}.pan .t{left:5vw;right:5vw;width:auto;bottom:34px}.pan .t p{font-size:1.02rem}.pan .t .f{font-size:.94rem;margin-top:.5rem}
+.pan .ph{top:22vh!important;bottom:auto!important;--pw:calc(46svh*.466)!important}.k .m1{left:4vw!important}.k .m2{left:34vw!important;top:25vh!important}.k .m3{left:64vw!important;top:22vh!important}
+.s .sc{width:104vw!important;left:12vw!important;top:24vh!important;bottom:auto!important}.s .ph{left:8vw!important;right:auto!important;top:31vh!important;--pw:calc(38svh*.466)!important}
+.b .m1{left:7vw!important;right:auto!important}.b .m2{left:50vw!important;right:auto!important;top:26vh!important}
+.idx li{grid-template-columns:1fr;gap:.2rem}.idx li b{font-size:2.2rem}}
+</style></head><body><nav><b>Arpit Bhanderi</b><a href="#work">Work</a><a href="#contact">Contact</a></nav><main>
+<section class="hero" data-p><div class="hold"><h1>Arpit Bhanderi</h1>
+<div class="side l"><p>I design and build the apps businesses run on every day, from the first sketch to the version your staff open each morning.</p></div>
+<div class="side r"><a class="btn" href="#work">See the work</a></div>
+<div class="plate"><img src="img/arpit-900.webp" width="1110" height="1476" alt="Arpit Bhanderi, smiling, in a black shirt"><h2>Designed here. Built here. Used daily.</h2></div></div></section>
+<section class="reel" id="work" data-p><div class="hold"><div class="track">
+<article class="pan k" id="kahan-chale"><h2>Kahan Chale</h2><div class="ph m1" style="--pw:min(19vw,34vh);left:39vw;bottom:-9vh" aria-hidden="true"><div class="scr"><div class="kc on"><div class="hd">Check the plan</div><p>Untick anything you don't want. Nothing is saved until you tap Save trip.</p><ul class="ck"><li><div><b>Fly Pune to Goa</b><span>Wed 10 March, 7:30 AM</span></div><u></u></li><li><div><b>Check in, beach hut</b><span>Wed 10 March, 2:00 PM</span></div><u></u></li><li><div><b>Beach walk</b><span>Wed 10 March, evening</span></div><u></u></li><li><div><b>Spice plantation tour</b><span>Thu 11 March, 10:00 AM</span></div><u></u></li><li><div><b>Lunch in Ponda</b><span>Thu 11 March, about 1:30</span></div><u></u></li></ul><div class="bt">Save trip</div></div></div></div><div class="ph m2" style="--pw:min(19vw,34vh);left:58vw;bottom:5vh" aria-hidden="true"><div class="scr"><div class="kc on"><div class="bd"><div><b>Goa with friends</b><i>7 days</i><small>10 to 16 March 2027</small></div></div><div class="bd dy"><div><b>Day 1</b><i>Wed 10 March</i></div></div><ul><li><span>7:30 AM</span><b>Fly Pune to Goa</b></li><li><span>2:00 PM</span><b>Check in, beach hut</b></li><li><span>Evening</span><b>Beach walk</b></li></ul><div class="bd dy"><div><b>Day 2</b><i>Thu 11 March</i></div></div><ul><li><span>10:00 AM</span><b>Spice plantation</b></li><li><span>About 1:30</span><b>Lunch in Ponda</b></li><li><span>Evening</span><b>Chapora Fort</b></li></ul><div class="bd dy"><div><b>Day 3</b><i>Fri 12 March</i></div></div><ul><li><span>9:00 AM</span><b>Scooters to Palolem</b></li><li><span>1:00 PM</span><b>Fish thali lunch</b></li><li><span>Evening</span><b>Kayaks at sunset</b></li></ul></div></div></div><div class="ph m3" style="--pw:min(19vw,34vh);left:77vw;bottom:-14vh" aria-hidden="true"><div class="scr"><div class="kc on"><div class="hd">Expenses</div><div class="mn"><span>Spent by four friends</span><b>&#8377;18,400</b></div><ul class="ow"><li><div><b>Beach hut</b><br><span>Paid by Meera</span></div><em class="">&#8377;9,600</em></li><li><div><b>Scooters</b><br><span>Paid by you</span></div><em class="">&#8377;3,200</em></li><li><div><b>Lunch in Ponda</b><br><span>Paid by Kabir</span></div><em class="">&#8377;2,400</em></li><li><div><b>Spice tour</b><br><span>Paid by Tara</span></div><em class="">&#8377;3,200</em></li></ul><div class="bd dy"><div><b>You owe Meera</b><i>&#8377;1,400</i><small>Kabir and Tara pay Meera too</small></div></div><div class="bt">Settle up over UPI</div></div></div></div>
+<div class="t"><p>A travel app that turns a trip planned in an AI chat into a timed itinerary, with tickets, group costs and UPI settle-up inside.</p><p class="f">Version 0.1, running on Android. Not in the stores yet. Drawn from the app's design with a sample trip.</p></div></article>
+<article class="pan s" id="shopsuite"><h2>ShopSuite</h2><img class="sc m1" style="width:52vw;left:39vw;bottom:11vh" src="img/shopsuite-sales.webp" width="1389" height="868" alt="ShopSuite sales report with net sales, bills and a bar for each day"><div class="ph m2" style="--pw:min(14.5vw,30vh);right:4vw;bottom:-6vh" aria-hidden="true"><div class="scr"><img class="on" src="img/shopsuite-phone-bills.webp" alt=""></div></div>
+<div class="t"><p>Billing, EMI plans, stock and repairs for an electronics shop. GST bills in Gujarati or English, with UPI QR.</p><p class="f">In daily use on Windows, Android and the web. Sample data shown.</p></div></article>
+<article class="pan b" id="bot-trader"><h2>Bot Trader</h2><div class="ph m1" style="--pw:min(19vw,34vh);left:50vw;bottom:-6vh" aria-hidden="true"><div class="scr"><img class="on" src="img/bot-dashboard.webp" alt=""></div></div><div class="ph m2" style="--pw:min(19vw,34vh);left:72vw;bottom:7vh" aria-hidden="true"><div class="scr"><img class="on" src="img/bot-reports.webp" alt=""></div></div>
+<div class="t"><p>Trading bots on Zerodha Kite, watched and stopped from an Android app. Each account runs on its own, so one stopping never stops the rest.</p><p class="f">500+ automated tests. A paper mode that has no broker access at all.</p></div></article>
+</div></div></section>
+<section class="idx"><h2>Everything I've built</h2><ul><li data-i=""><b>Kahan Chale</b><span>AI trip chat into a timed itinerary</span></li><li data-i="shopsuite-sales"><b>ShopSuite</b><span>Billing, EMI and stock for shops</span></li><li data-i="bot-dashboard"><b>Bot Trader</b><span>Trading bots run from an Android app</span></li><li data-i=""><b>Trading Research Lab</b><span>330+ strategy studies on NSE data</span></li><li data-i=""><b>Together</b><span>Live touch for couples living apart</span></li><li data-i=""><b>Tatkal Desk</b><span>Booking desk with a payment ledger</span></li><li data-i=""><b>Chotu Billing</b><span>The billing app ShopSuite grew from</span></li></ul></section><div class="peek" aria-hidden="true"><img alt="" src="img/shopsuite-sales.webp"></div>
+<section class="end" id="contact"><h2>What should yours do?</h2><p>Tell me about your business and I'll come back with what I would build first.</p><p><a class="btn" href="mailto:bhanderiarpit@gmail.com">bhanderiarpit@gmail.com</a></p></section></main><script>{
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=x=>Math.max(0,Math.min(1,x)),ez=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const secs=[...document.querySelectorAll('[data-p]')],pans=[...document.querySelectorAll('.pan')],reel=document.querySelector('.reel');let y=scrollY,last=0;
+function fr(t){const dt=t-last;last=t;const g=scrollY,H=innerHeight;y=still||Math.abs(g-y)>H*2?g:y+(g-y)*Math.min(1,dt/85);
+for(const s of secs){const p=cl((y-s.offsetTop)/(s.offsetHeight-H));s.style.setProperty('--p',p.toFixed(5));s.style.setProperty('--e',ez(cl(p*1.35)).toFixed(4));if(s===reel)pans.forEach((e,i)=>e.style.setProperty('--d',still?0:(i-p*(pans.length-1)).toFixed(4)))}
+requestAnimationFrame(fr)}requestAnimationFrame(fr);
+for(const a of document.querySelectorAll('nav a[href="#work"],.btn[href="#work"]'))a.addEventListener('click',e=>{e.preventDefault();scrollTo({top:reel.offsetTop,behavior:still?'auto':'smooth'})});
+const pk=document.querySelector('.peek'),pi=pk.firstChild;let px=0,py=0,tx=0,ty=0,on=0;
+if(matchMedia('(hover:hover)').matches){document.querySelectorAll('.idx li').forEach(l=>{l.addEventListener('pointerenter',()=>{if(l.dataset.i){pi.src='img/'+l.dataset.i+'.webp';pk.style.width=/phone|bot/.test(l.dataset.i)?'170px':'380px';pk.style.opacity=1}else pk.style.opacity=0});l.addEventListener('pointerleave',()=>pk.style.opacity=0)});
+addEventListener('pointermove',e=>{tx=e.clientX+24;ty=e.clientY-120;if(!on){on=1;(function m(){px+=(tx-px)*.16;py+=(ty-py)*.16;pk.style.transform=`translate3d(${px}px,${py}px,0) rotate(${((tx-px)*.03).toFixed(2)}deg)`;if(Math.abs(tx-px)+Math.abs(ty-py)>.4)requestAnimationFrame(m);else on=0})()}},{passive:true})}
+}</script></body></html>
