@@ -20,7 +20,7 @@
       for (const s of pins) {
         const p = cl((y + bar - topOf(s)) / (s.offsetHeight - H + bar));
         s.style.setProperty('--p', p.toFixed(5));
-        if (s.classList.contains('hero')) { const e = innerWidth > 760 ? inOut(cl(p * 1.1)).toFixed(4) : 0; s.style.setProperty('--e', e); $('.strips', s).style.setProperty('--e', e); s.classList.toggle('moving', e > 0); s.classList.toggle('done', p >= 0.999); reel.classList.toggle('in', p >= 0.97); $$('.strips a', s).forEach((l) => { l.tabIndex = e > 0.3 ? -1 : 0; }); }
+        if (s.classList.contains('hero')) { const e = innerWidth > 760 ? inOut(cl(p * 1.02)).toFixed(4) : 0; s.style.setProperty('--e', e); $('.strips', s).style.setProperty('--e', e); s.classList.toggle('moving', e > 0); s.classList.toggle('done', p >= 0.999); reel.classList.toggle('in', p >= 0.97); $$('.strips a', s).forEach((l) => { l.tabIndex = e > 0.3 ? -1 : 0; }); }
         else pans.forEach((e, i) => e.style.setProperty('--d', (i - p * (pans.length - 1)).toFixed(4)));
       }
       steps.style.setProperty('--s', cl((y + H * 0.82 - topOf(steps)) / (H * 0.55)).toFixed(4));
