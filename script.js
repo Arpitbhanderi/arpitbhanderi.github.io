@@ -25,7 +25,7 @@
       }
       if (innerWidth > 760) {
         const e = +strips.style.getPropertyValue('--e') || 0, lift = Math.max(0, reel.getBoundingClientRect().top - bar), c = card.getBoundingClientRect();
-        reel.style.setProperty('--o', lift ? cl((e - 0.04) / 0.22).toFixed(3) : 1); reel.classList.toggle('in', !lift || e > 0.5);
+        reel.style.setProperty('--o', lift ? cl((e - 0.1) / 0.14).toFixed(3) : 1); reel.classList.toggle('in', !lift || e > 0.5);
         slide.style.transform = lift ? `translateY(${-lift}px)` : ''; slide.style.clipPath = lift ? `inset(${Math.max(0, c.top - bar)}px ${Math.max(0, slide.clientWidth - c.right)}px 0 ${Math.max(0, c.left)}px round ${10 * (1 - e)}px)` : '';
       } else { slide.style.transform = slide.style.clipPath = ''; }
       steps.style.setProperty('--s', cl((y + H * 0.82 - topOf(steps)) / (H * 0.55)).toFixed(4));
