@@ -96,7 +96,7 @@
   trade(0);
   if (mo) { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); trade(0); } }, { threshold: 0.6 }); io.observe(plot); }
 
-  /* Together: your light and your partner's */
+  /* Together: two lights kept in sync */
   const touch = $('#touch'), [me, them] = $$('i', touch);
   const a = { x: 0, y: 0 }, b = { x: 0, y: 0 }, put = (el, p) => { el.style.transform = `translate(${p.x}px,${p.y}px)`; };
   let hand = null, going = 0, t0 = 0;
@@ -116,8 +116,11 @@
     whileSeen(touch, () => { if (!going) { t0 = performance.now(); going = requestAnimationFrame(glow); } }, () => { cancelAnimationFrame(going); going = 0; });
   }
 
-  /* Charts that fill in once, when they come into view */
-  if (mo) for (const el of [$('#checks'), $('#bars')]) { el.classList.add('wait'); const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); el.classList.remove('wait'); } }, { threshold: 0.35 }); io.observe(el); }
+  /* Outreach: approve or reject the sample draft */
+  const told = $('#told'), stages = $$('.path li');
+  const move = (n, t) => { stages.forEach((l, i) => l.classList.toggle('on', i === n)); told.textContent = t; };
+  $('#yes').addEventListener('click', () => move(2, 'Approved. It waits in the queue for the next daily send.'));
+  $('#no').addEventListener('click', () => move(1, 'Rejected. This email will not be sent.'));
 
   /* The list: a picture follows the pointer */
   const peek = $('.peek'), pic = peek.firstElementChild;
