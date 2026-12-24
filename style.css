@@ -8,7 +8,7 @@ a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid currentCo
 h1,h2{text-wrap:balance}p{text-wrap:pretty}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* Phone shell: everything inside is sized from the phone's own width */
-.ph{position:relative;width:var(--pw,300px);aspect-ratio:9/19.3;container-type:inline-size;background:#0c0c0d;border-radius:calc(var(--pw,300px)*.135);padding:calc(var(--pw,300px)*.026);box-shadow:inset 0 0 0 1.5px #3a3a3d,var(--ps,0 40px 70px -20px rgb(0 0 0/.5))}
+.ph{position:relative;isolation:isolate;width:var(--pw,300px);aspect-ratio:9/19.3;container-type:inline-size;background:#0c0c0d;border-radius:calc(var(--pw,300px)*.135);padding:calc(var(--pw,300px)*.026);box-shadow:inset 0 0 0 1.5px #3a3a3d,var(--ps,0 40px 70px -20px rgb(0 0 0/.5))}
 .ph>.scr{position:absolute;inset:calc(var(--pw,300px)*.026);border-radius:calc(var(--pw,300px)*.112);overflow:hidden;background:#EFF0EC}
 .ph .scr>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1);transform:translateY(4%)}
 .ph .scr>.on{opacity:1;transform:none}
@@ -86,9 +86,9 @@ mark{color:inherit;background:linear-gradient(var(--yellow) 0 0) 0 100%/0 100% n
 .pick{display:flex;gap:.6rem}.pick button{border:0;font-weight:700;min-height:46px;padding:0 1.1rem;border-radius:6px;transition:background .2s,color .2s}
 .shot{display:grid;grid-template-columns:minmax(0,1fr) min(60%,calc((100svh - 17rem)*1.7),880px);gap:3.4vw;align-items:center}.shot .lead{margin:.9rem 0 1.3rem}
 .side .pick{flex-direction:column;gap:.5rem}.side .pick button{text-align:left;font-weight:500;padding:.55rem 1rem;background:#fff;line-height:1.35}.side .pick button b{display:block;font:700 1.2rem/1.2 Anek}.side .pick button:hover{background:#f9d3e0}.side .pick button[aria-pressed=true]{background:var(--red);color:#fff}
-.view{position:relative;padding:0 6% 2.5% 0}.frame{position:relative;aspect-ratio:1389/868;border-radius:8px;overflow:hidden;box-shadow:0 26px 50px -24px rgb(120 10 55/.5)}
+.view{position:relative;padding:0 6% 2.5% 0}.frame{position:relative;isolation:isolate;aspect-ratio:1389/868;border-radius:8px;overflow:hidden;box-shadow:0 26px 50px -24px rgb(120 10 55/.5)}
 .shot img{position:absolute;inset:0;width:100%;clip-path:inset(0 0 100% 0);z-index:0}.shot img.on{clip-path:inset(0);z-index:2;transition:clip-path .7s cubic-bezier(.7,0,.2,1)}.shot img.was{clip-path:inset(0);z-index:1}
-.ph.hand{position:absolute;right:0;bottom:0;--pw:clamp(110px,11.5vw,180px)}.hand .scr>*{opacity:1!important;transform:none!important}
+.ph.hand{position:absolute;z-index:1;right:0;bottom:0;--pw:clamp(110px,11.5vw,180px)}.hand .scr>*{opacity:1!important;transform:none!important}
 /* Bot Trader */
 .bot{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:3.6vw;align-items:center}.trade .pick button{background:#23357e;color:#fff}.trade .pick button:hover{background:#32479c}.trade .pick button[aria-pressed=true]{background:var(--yellow);color:#1B1A17}
 .plot{position:relative;height:clamp(210px,36vh,340px);margin:.9rem 0 .6rem;background:#0a1645;border-radius:8px;overflow:hidden;font-weight:700}.plot svg{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 calc(100% - var(--x,100)*1%) 0 0)}.plot path{fill:none;stroke:#fff;stroke-width:3.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
