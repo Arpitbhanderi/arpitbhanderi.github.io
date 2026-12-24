@@ -80,7 +80,7 @@
     const w = ways[n], mine = ++turn, t0 = performance.now();
     opts.forEach((x, j) => x.setAttribute('aria-pressed', String(j === n)));
     path.setAttribute('d', 'M' + w.map((p) => p.join(' ')).join(' L'));
-    plot.classList.toggle('down', n === 1); res.textContent = n ? 'Sold early, so the loss stays small' : 'Sold for a profit';
+    plot.classList.toggle('down', n === 1); res.textContent = n ? 'Sold with a small loss' : 'Sold for a profit';
     const at = (x) => { const i = Math.max(1, w.findIndex((p) => p[0] >= x)), [a, b] = [w[i - 1], w[i]]; plot.style.setProperty('--x', x); plot.style.setProperty('--y', a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0])); };
     if (!mo) { at(82); return; }
     plot.classList.add('play');
