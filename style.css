@@ -68,7 +68,7 @@ header{position:sticky;z-index:40;top:0;height:var(--bar);display:flex;align-ite
 .p1,.sc{transform:translate3d(calc(var(--d)*10vw),0,0)}.p2{transform:translate3d(calc(var(--d)*26vw),0,0)}.p3{transform:translate3d(calc(var(--d)*44vw),0,0)}
 .k .p1,.b .p1{margin-top:-3vh}.k .p2{margin-top:4vh}.k .p3{margin-top:-3vh}.b .p2{margin-top:4vh}.b .stage{gap:4vw}
 .sc{width:min(54vw,calc(var(--rh)*1.12));border-radius:8px;box-shadow:0 30px 50px -22px rgb(50 0 20/.6);margin-right:5vw}.pan.s .p2{position:absolute;right:0;bottom:7%;--pw:min(13vw,calc(var(--rh)*.29))}
-@media(min-width:761px){.mo .hero{position:relative;z-index:2}.mo .hero.done{visibility:hidden}.mo .reel{margin-top:calc(-1*var(--rh))}.mo .reel .pan.k>*{opacity:0;transition:opacity .4s}.mo .reel.in .pan.k>*{opacity:1}}
+@media(min-width:761px){/* the first slide sits inside the opening's yellow card and grows with it */.mo .reel{margin-top:calc(-1*var(--rh));position:relative;z-index:3;pointer-events:none}.mo .reel .hold{opacity:var(--o,0)}.mo .reel.in{pointer-events:auto}}
 /* sections */
 .look{padding:clamp(2.2rem,6.2vh,4.6rem) var(--pad)}.wrap{max-width:1500px;margin:0 auto}
 .top2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.8rem 4vw;align-items:center;margin-bottom:clamp(1.2rem,3.4vh,2.4rem)}

@@ -7,7 +7,7 @@
 
   /* Scroll: the first panel opens, the reel moves sideways, screens and papers settle */
   if (mo) {
-    const pins = $$('[data-p]'), pans = $$('.pan'), steps = $('#steps'), bar = 60, reel = $('.reel'), say = $('.say'), strips = $('.strips');
+    const pins = $$('[data-p]'), pans = $$('.pan'), steps = $('#steps'), bar = 60, reel = $('.reel'), slide = $('.hold', reel), card = $('.strips .k'), say = $('.say'), strips = $('.strips');
     const fit = () => strips.style.setProperty('--top', say.offsetHeight + 'px');
     fit(); addEventListener('resize', fit); document.fonts.ready.then(fit);
     let y = scrollY, last = 0, live = false;
@@ -20,9 +20,14 @@
       for (const s of pins) {
         const p = cl((y + bar - topOf(s)) / (s.offsetHeight - H + bar));
         s.style.setProperty('--p', p.toFixed(5));
-        if (s.classList.contains('hero')) { const e = innerWidth > 760 ? inOut(cl(p * 1.02)).toFixed(4) : 0; s.style.setProperty('--e', e); $('.strips', s).style.setProperty('--e', e); s.classList.toggle('moving', e > 0); s.classList.toggle('done', p >= 0.999); reel.classList.toggle('in', p >= 0.97); $$('.strips a', s).forEach((l) => { l.tabIndex = e > 0.3 ? -1 : 0; }); }
+        if (s.classList.contains('hero')) { const e = innerWidth > 760 ? inOut(cl(p * 1.02)).toFixed(4) : 0; s.style.setProperty('--e', e); $('.strips', s).style.setProperty('--e', e); s.classList.toggle('moving', e > 0); $$('.strips a', s).forEach((l) => { l.tabIndex = e > 0.3 ? -1 : 0; }); }
         else pans.forEach((e, i) => e.style.setProperty('--d', (i - p * (pans.length - 1)).toFixed(4)));
       }
+      if (innerWidth > 760) {
+        const e = +strips.style.getPropertyValue('--e') || 0, lift = Math.max(0, reel.getBoundingClientRect().top - bar), c = card.getBoundingClientRect();
+        reel.style.setProperty('--o', lift ? cl((e - 0.04) / 0.22).toFixed(3) : 1); reel.classList.toggle('in', !lift || e > 0.5);
+        slide.style.transform = lift ? `translateY(${-lift}px)` : ''; slide.style.clipPath = lift ? `inset(${Math.max(0, c.top - bar)}px ${Math.max(0, slide.clientWidth - c.right)}px 0 ${Math.max(0, c.left)}px round ${10 * (1 - e)}px)` : '';
+      } else { slide.style.transform = slide.style.clipPath = ''; }
       steps.style.setProperty('--s', cl((y + H * 0.82 - topOf(steps)) / (H * 0.55)).toFixed(4));
       live = y !== g;
       if (live) requestAnimationFrame(frame);
